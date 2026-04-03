@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Meharjot Singh</title>
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --text: #333;
+            --text-light: #666;
+            --bg: #fff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #f4f4f4;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .resume-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .contact-info {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .contact-info span {
+            margin: 0 10px;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+        .item {
+            margin-bottom: 20px;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .item-sub {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .skills-grid div span {
+            font-weight: bold;
+        }
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                padding: 0;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .print-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="index.html" style="text-decoration:none; color:#00f2ff; font-weight:bold;">
+        ⬅ Back to Portfolio
+    </a>
+</div>
+    <div class="no-print">
+        <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="resume-container">
+        <header>
+            <h1>Meharjot Singh</h1>
+            <div class="contact-info">
+                Jalandhar, Punjab 144 001<br>
+                <div style="margin-top: 10px; display: flex; justify-content: center; gap: 15px; align-items: center;">
+                    <a href="mailto:sehgaljot0155@gmail.com" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                        <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" style="width: 16px; height: 16px;">
+                        <span>sehgaljot0155@gmail.com</span>
+                    </a>
+                    <a href="tel:+919814960406" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                        <img src="https://png.pngtree.com/png-vector/20221118/ourmid/pngtree-flat-phone-icon-on-white-background-for-mobile-business-vector-png-image_41545250.jpg" alt="Phone" style="width: 16px; height: 16px;">
+                        <span>+91 98149 60406</span>
+                    </a>
+                </div>
+                <div style="margin-top: 5px; display: flex; justify-content: center; gap: 15px; align-items: center;">
+                    <a href="https://www.linkedin.com/in/meharjot-singh/" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" style="width: 16px; height: 16px;">
+                        <span>https://www.linkedin.com/in/meharjot-singh/</span>
+                    </a>
+                    <a href="https://github.com/Meharjot29" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="width: 16px; height: 16px;">
+                        <span>https://github.com/Meharjot29</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span>BMW Global Sales and Performance Analysis Dashboard | Power BI</span>
+                    <span>Nov 2025 – Dec 2025</span>
+                </div>
+                <ul>
+                    <li>Developed an interactive Power BI dashboard to analyze BMW sales and performance data across models, regions, and time periods.</li>
+                    <li>Cleaned and transformed raw sales datasets using Power Query to handle missing values and ensure data accuracy.</li>
+                    <li>Created custom DAX measures to track KPIs such as total sales, revenue, average selling price, and growth trends.</li>
+                    <li>Built time-series and category-based visualizations to identify sales patterns and regional demand variations.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>NVIDIA Stock Performance Dashboard | Power BI</span>
+                    <span>May 2025 – June 2025</span>
+                </div>
+                <ul>
+                    <li>Designed and developed an interactive Power BI dashboard to analyse NVIDIA’s stock performance and financial trends.</li>
+                    <li>Implemented data cleaning and transformation using Power Query to ensure accuracy and consistency.</li>
+                    <li>Created custom DAX measures (moving averages, percentage changes, KPIs) for performance tracking.</li>
+                    <li>Presented findings through data storytelling, supporting better decision-making for stakeholders.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>Playlist Manager Using Singly Linked List | C++</span>
+                    <span>Jan 2025 – April 2025</span>
+                </div>
+                <ul>
+                    <li>Designed and implemented a dynamic Playlist Manager application using Singly Linked Lists in C++.</li>
+                    <li>Developed functionality for adding, deleting, and navigating songs across mood-based playlists.</li>
+                    <li>Applied dynamic memory allocation to optimize performance and reduce memory overhead.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>Economic Growth of India | Data Analysis</span>
+                    <span>April 2024 - July 2024</span>
+                </div>
+                <ul>
+                    <li>Analyzed trends, patterns, and key drivers of India's economic growth from 1960 to 2023.</li>
+                    <li>Gathered data for metrics like GDP, inflation, employment, and foreign investments.</li>
+                    <li>Identified periods of rapid growth and impact of key economic reforms like liberalization (1991).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span>HR and Data Management Team | Dept. of Student Organisation</span>
+                    <span>Aug 2025 – March 2026</span>
+                </div>
+                <ul>
+                    <li>Handled records of students, volunteers, and organizations as part of the HR and Data Management team.</li>
+                    <li>Collected, verified, and maintained centralized data to ensure smooth functioning across organizations.</li>
+                    <li>Supported recruitment, onboarding, and overall HR operations while assisting in day-to-day requirements.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div><span>Languages:</span> C, C++, Java, Python</div>
+                <div><span>Technologies:</span> HTML, CSS, JavaScript, Power BI, SPSS, MS SQL Server</div>
+                <div><span>Soft Skills:</span> Problem-Solving, Team Management, Project Management, Leadership</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span>Lovely Professional University Punjab</span>
+                    <span>2023 – 2026</span>
+                </div>
+                <div class="item-sub">Bachelor of Computer Application (Big Data Analytics) — CGPA: 8.6</div>
+                <div class="item-sub">Specialized curriculum in <strong>collaboration with IBM</strong> for Big Data Analytics.</div>
+            </div>
+            <div class="item">
+                <div class="item-header">
+                    <span>Innocent Hearts School Jalandhar</span>
+                    <span>2022 – 2023</span>
+                </div>
+                <div class="item-sub">12th with Commerce — Percentage: 85%</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Certificates</h2>
+            <div class="skills-grid">
+                <div>Build Your own Chatbot (IBM)</div>
+                <div>Big Data 101 (IBM)</div>
+                <div>Reactive Microservices (IBM)</div>
+                <div>Python in Data Science (IBM)</div>
+                <div>Business Intelligence (IBM)</div>
+                <div>Data Visualization (IBM)</div>
+                <div>Planning Analytics (IBM)</div>
+                <div>Deep Learning Fundamentals (IBM)</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

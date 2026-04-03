@@ -1,0 +1,1514 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meharjot Singh | Data Analyst Portfolio</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --neon-cyan: #00ffff;
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
+        }
+
+        /* Custom Cursor Glow */
+        #cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+
+        /* Neon Text Utility */
+        .neon-text {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s, padding 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 10%;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            text-align: left;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 0 0 400px;
+            height: 400px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+            animation: morph 8s ease-in-out infinite;
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px dashed var(--neon-purple);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-content .typing-container {
+            font-size: 1.8rem;
+            color: var(--neon-cyan);
+            height: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 242, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.5, 1);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .project-img i {
+            font-size: 4rem;
+            opacity: 0.3;
+            color: var(--neon-blue);
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .project-content p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 20px;
+            color: var(--neon-cyan);
+        }
+
+        .project-insights {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--neon-purple);
+        }
+
+        .project-links {
+            margin-top: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .project-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Data Viz Section */
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .viz-card {
+            padding: 2rem;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viz-card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        /* Interactive Analytics Section */
+        .viz-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .viz-controls .btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+        }
+
+        .viz-controls .btn.active {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .viz-card {
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viz-card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 300px;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 15px;
+            height: 15px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+
+        .contact-method:hover {
+            color: var(--neon-blue);
+        }
+
+        .contact-method i {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 242, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .form-group input, .form-group textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--neon-blue);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 10%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Certifications Section */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            border-color: var(--neon-purple);
+            transform: scale(1.02);
+        }
+
+        .cert-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(188, 19, 254, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-purple);
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-main);
+        }
+
+        .cert-info span {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            display: block;
+        }
+
+        .cert-date {
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid, .contact-container, .hero-container {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-container {
+                gap: 2rem;
+            }
+            .hero-image {
+                flex: 0 0 300px;
+                height: 300px;
+                order: -1;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Animations */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        [data-reveal].active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .social-icon {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            filter: drop-shadow(0 0 8px var(--neon-blue));
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div id="cursor-glow"></div>
+
+    <nav id="navbar">
+        <div class="logo">Portfolio</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#viz">Analytics</a>
+            <a href="resume.html">Resume</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-reveal>Meharjot Singh</h1>
+                <div class="typing-container" id="typing-text"></div>
+                <p style="color: var(--text-dim); margin-bottom: 2.5rem; max-width: 600px;" data-reveal>
+                    Bachelor of Computer Application (Big Data Analytics) student at Lovely Professional University. Turning complex datasets into actionable business intelligence.
+                </p>
+                <div class="cta-group" data-reveal>
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+                <div class="hero-socials" data-reveal style="margin-top: 1.5rem; display: flex; gap: 1.5rem;">
+                    <a href="mailto:sehgaljot0155@gmail.com" class="social-icon"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" style="width: 24px; height: 24px;"></a>
+                    <a href="tel:+919814960406" class="social-icon"><img src="https://png.pngtree.com/png-vector/20221118/ourmid/pngtree-flat-phone-icon-on-white-background-for-mobile-business-vector-png-image_41545250.jpg" alt="Phone" style="width: 24px; height: 24px;"></a>
+                    <a href="https://www.linkedin.com/in/meharjot-singh/" target="_blank" class="social-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" style="width: 24px; height: 24px;"></a>
+                    <a href="https://github.com/Meharjot29" target="_blank" class="social-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="width: 24px; height: 24px; filter: invert(1);"></a>
+                </div>
+            </div>
+            <div class="hero-image" data-reveal>
+                <img src="me.jpeg" alt="Meharjot Singh" class="profile-img" referrerPolicy="no-referrer">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title" data-reveal>About Me</h2>
+        <div class="about-grid">
+            <div class="about-text" data-reveal>
+                <p>
+                    I am a dedicated Data Analyst student currently pursuing my BCA in <strong>Big Data Analytics</strong> at Lovely Professional University, Punjab. With a CGPA of 8.6, I have built a strong foundation in statistical analysis and data management through a specialized <strong>collaboration with IBM</strong>.
+                </p>
+                <p>
+                    My technical expertise spans across Power BI, Python, SQL, and SPSS. I have a proven track record of developing interactive dashboards and performing deep-dive economic analyses, as seen in my work on BMW sales and India's economic growth.
+                </p>
+                <p>
+                    Through my <strong>IBM-integrated curriculum</strong>, I have gained hands-on experience in Big Data 101, Python for Data Science, and Business Intelligence, earning multiple industry-recognized certifications.
+                </p>
+                <p>
+                    Beyond technical skills, I have experience in HR and Data Management, where I've handled centralized records and supported organizational operations. I am driven by the challenge of finding patterns in noise and translating them into strategic recommendations.
+                </p>
+                <a href="resume.html" target="_blank" class="btn btn-secondary" style="margin-top: 1rem;">View Resume</a>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card glass" data-reveal>
+                    <span class="stat-number" data-count="4">0</span>
+                    <span class="stat-label">Major Projects</span>
+                </div>
+                <div class="stat-card glass" data-reveal>
+                    <span class="stat-number" data-count="9">0</span>
+                    <span class="stat-label">Certifications</span>
+                </div>
+                <div class="stat-card glass" data-reveal>
+                    <span class="stat-number" data-count="8.6">0</span>
+                    <span class="stat-label">Current CGPA</span>
+                </div>
+                <div class="stat-card glass" data-reveal>
+                    <span class="stat-number" data-count="15+"></span>
+                    <span class="stat-label">Datasets Analyzed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title" data-reveal>Technical Skillset</h2>
+        <div class="skills-grid">
+            <!-- Power BI -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>Power BI & DAX</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="90%"></div>
+                </div>
+            </div>
+            <!-- SQL -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>MS SQL Server</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="85%"></div>
+                </div>
+            </div>
+            <!-- Python -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>Python (Data Science)</span>
+                    <span>70%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="80%"></div>
+                </div>
+            </div>
+            <!-- SPSS -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>SPSS & Statistics</span>
+                    <span>75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="75%"></div>
+                </div>
+            </div>
+            <!-- Languages -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>C++ & Java</span>
+                    <span>75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="85%"></div>
+                </div>
+            </div>
+            <!-- Web -->
+            <div class="skill-card glass" data-reveal>
+                <div class="skill-info">
+                    <span>HTML / CSS / JS</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="70%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title" data-reveal>Featured Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://raw.githubusercontent.com/Meharjot29/BMW-Global-Sales-Analysis-Dashboard/refs/heads/main/BMW%20Global%20Sales%20Analysis.png" alt="BMW Sales Analysis" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>BMW Global Sales Analysis</h3>
+                    <p>Interactive Power BI dashboard analyzing BMW sales performance across models and regions using Power Query and custom DAX.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">DAX</span>
+                        <span class="tag">Power Query</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Identified key sales patterns and regional demand variations, supporting strategic inventory planning.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/BMW-Global-Sales-Analysis-Dashboard" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://raw.githubusercontent.com/Meharjot29/NVIDIA-Stock-Analysis-Dashboard/refs/heads/main/NVIDIA%20.png" alt="NVIDIA Stock Analysis" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>NVIDIA Stock Performance</h3>
+                    <p>Comprehensive stock performance dashboard tracking trading volume and long-term financial trends with forecasting insights.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Finance</span>
+                        <span class="tag">Forecasting</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Implemented moving averages and KPI tracking to provide clear decision-making support for investors.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/NVIDIA-Stock-Analysis-Dashboard" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://knnindia.co.in/uploads/newsfiles/ECONO-5-1-2024.jpg" alt="Economic Growth of India" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>Economic Growth of India</h3>
+                    <p>Historical analysis (1960-2023) of India's economic drivers, including GDP, inflation, and sectoral shifts from agriculture to services.</p>
+                    <div class="project-tags">
+                        <span class="tag">Data Analysis</span>
+                        <span class="tag">Economics</span>
+                        <span class="tag">Research</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Highlighted the impact of 1991 liberalization and identified periods of rapid growth vs. stagnation.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/Indian-Economy-Case-Study" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 4 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://raw.githubusercontent.com/Meharjot29/Apple-Inc.-Financial-Dashboard/refs/heads/main/Apple%202009-2024%20Dashboard.png" alt="Apple Inc. Analysis" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>Apple Inc. Financial Analysis</h3>
+                    <p>In-depth analysis of Apple's financial statements, revenue streams, and market performance using Power BI and advanced data modeling.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Finance</span>
+                        <span class="tag">Business Intelligence</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Analyzed iPhone sales cycles and the growing impact of services revenue on overall profit margins.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/Apple-Financial-Analysis" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 5 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://raw.githubusercontent.com/Meharjot29/Netflix-Stock-Analysis-Dashboard/refs/heads/main/Netflix%20Stock%20Analysis.png" alt="Netflix Dashboard" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>Netflix Content Dashboard</h3>
+                    <p>Comprehensive visualization of Netflix's content library, analyzing trends in genres, ratings, and global release patterns.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Data Visualization</span>
+                        <span class="tag">EDA</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Identified shifts in content production towards international markets and specific genre popularity trends.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/Netflix-Dashboard" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 6 -->
+            <div class="project-card glass" data-reveal>
+                <div class="project-img">
+                    <img src="https://media.istockphoto.com/id/1412376926/vector/adjust-strategy-to-cope-with-changing-market-conditions-stock-market-volatility-or-fund.jpg?s=612x612&w=0&k=20&c=3dp9PF12nWpGe1qAlHUFWawLyhm37_20DOdL0vJLeDo=" alt="Smart Portfolio Manager" referrerPolicy="no-referrer">
+                </div>
+                <div class="project-content">
+                    <h3>Smart Portfolio Manager</h3>
+                    <p>A desktop application for managing stock portfolios, featuring real-time tracking, search functionality, and total value calculation.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Tkinter</span>
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Finance</span>
+                    </div>
+                    <div class="project-insights">
+                        <strong>Insight:</strong> Optimized portfolio tracking using efficient data structures for fast search and retrieval of stock information.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Meharjot29/Smart-Portfolio-Manager" target="_blank"><i data-lucide="github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title" data-reveal>Certifications</h2>
+        <div class="certs-grid">
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Build Your own Chatbot</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Oct 2023</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Big Data 101</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Feb 2024</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Reactive Microservices</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Sep 2024</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Python in Data Science</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Jan 2025</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Business Intelligence</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Feb 2025</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Data Visualization</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Feb 2025</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Planning Analytics</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Mar 2025</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="award"></i></div>
+                <div class="cert-info">
+                    <h4>Deep Learning Fundamentals</h4>
+                    <span>IBM</span>
+                    <span class="cert-date">Dec 2025</span>
+                </div>
+            </div>
+            <div class="cert-card glass" data-reveal>
+                <div class="cert-icon"><i data-lucide="file-text"></i></div>
+                <div class="cert-info">
+                    <h4>Letter Of Recommendation</h4>
+                    <span>DSO</span>
+                    <span class="cert-date">Mar 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="viz">
+        <h2 class="section-title" data-reveal>Interactive Analytics</h2>
+        <div class="viz-controls" data-reveal>
+            <button class="btn btn-secondary active" onclick="updateAnalytics('all')">Overview</button>
+            <button class="btn btn-secondary" onclick="updateAnalytics('data')">Data Science Focus</button>
+            <button class="btn btn-secondary" onclick="updateAnalytics('dev')">Development Focus</button>
+            <button class="btn btn-secondary" onclick="simulateActivity()">Simulate Activity</button>
+        </div>
+        <div class="viz-grid">
+            <div class="viz-card glass" data-reveal>
+                <h3>Project Categories</h3>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem;">Distribution of my work across domains.</p>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+            <div class="viz-card glass" data-reveal>
+                <h3>Top Skills Proficiency</h3>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem;">Self-assessed expertise in core technologies.</p>
+                <div class="chart-container">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </div>
+            <div class="viz-card glass" data-reveal>
+                <h3>Learning Momentum</h3>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem;">Certifications and skills acquired over time.</p>
+                <div class="chart-container">
+                    <canvas id="momentumChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title" data-reveal>Experience & Education</h2>
+        <div class="experience-timeline">
+            <div class="timeline-item glass" data-reveal>
+                <span class="timeline-date">Aug 2025 - March 2026</span>
+                <h3>HR and Data Management Team</h3>
+                <p>Department of Student Organisation. Handled records of students and volunteers, ensuring smooth coordination across organizations.</p>
+            </div>
+            <div class="timeline-item glass" data-reveal>
+                <span class="timeline-date">2023 - 2026</span>
+                <h3>Bachelor of Computer Application (Big Data Analytics)</h3>
+                <p>Lovely Professional University, Punjab. Current CGPA: 8.6. Specialized in data-driven decision making and big data technologies.</p>
+            </div>
+            <div class="timeline-item glass" data-reveal>
+                <span class="timeline-date">IBM Certifications</span>
+                <h3>Professional Development</h3>
+                <p>Completed 8+ IBM certifications including Python in Data Science, Business Intelligence, Data Visualization, and Deep Learning Fundamentals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" data-reveal>Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info" data-reveal>
+                <h3>Let's discuss your next data project.</h3>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">
+                    Based in Jalandhar, Punjab. Open to opportunities in Data Analysis, Business Intelligence, and Big Data.
+                </p>
+                <div class="contact-methods">
+                    <a href="mailto:sehgaljot0155@gmail.com" class="contact-method">
+                        <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" style="width: 24px; height: 24px;">
+                        <span>sehgaljot0155@gmail.com</span>
+                    </a>
+                    <a href="tel:+919814960406" class="contact-method">
+                        <img src="https://png.pngtree.com/png-vector/20221118/ourmid/pngtree-flat-phone-icon-on-white-background-for-mobile-business-vector-png-image_41545250.jpg" alt="Phone" style="width: 24px; height: 24px;">
+                        <span>+91 98149 60406</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/meharjot-singh/" target="_blank" class="contact-method">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" style="width: 24px; height: 24px;">
+                        <span>linkedin.com/in/meharjot-singh</span>
+                    </a>
+                    <a href="https://github.com/Meharjot29" target="_blank" class="contact-method">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="width: 24px; height: 24px; filter: invert(1);">
+                        <span>https://github.com/Meharjot29</span>
+                    </a>
+                </div>
+            </div>
+            <form class="contact-form glass" data-reveal>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="How can I help you?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+       <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Background Animation (Particles)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 242, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        initParticles();
+        animateParticles();
+
+        // Cursor Glow Effect
+        const cursorGlow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Typing Animation
+        const typingText = document.getElementById('typing-text');
+        const phrases = ["BCA (Big Data Analytics)", "Power BI Expert", "SQL & Python Enthusiast", "Data Storyteller"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('[data-reveal]');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counters if it's a stat card
+                    const countEl = entry.target.querySelector('[data-count]');
+                    if (countEl) animateCounter(countEl);
+
+                    // Trigger progress bars
+                    const progressFill = entry.target.querySelector('.progress-fill');
+                    if (progressFill) {
+                        progressFill.style.width = progressFill.getAttribute('data-width');
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animated Counters
+        function animateCounter(el) {
+            if (el.classList.contains('counted')) return;
+            const target = parseInt(el.getAttribute('data-count'));
+            let current = 0;
+            const duration = 2000;
+            const step = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    el.textContent = target + (target === 98 ? '%' : '+');
+                    el.classList.add('counted');
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+                }
+            }, 16);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Charts Initialization
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { 
+                        color: '#e0e0e0', 
+                        font: { family: 'Inter', size: 10 },
+                        padding: 15,
+                        usePointStyle: true
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(5, 5, 5, 0.9)',
+                    titleColor: '#00f2ff',
+                    bodyColor: '#e0e0e0',
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1,
+                    padding: 10,
+                    displayColors: false
+                }
+            },
+            scales: {
+                x: { 
+                    grid: { display: false }, 
+                    ticks: { color: '#a0a0a0', font: { size: 10 } } 
+                },
+                y: { 
+                    grid: { color: 'rgba(255,255,255,0.05)' }, 
+                    ticks: { color: '#a0a0a0', font: { size: 10 } } 
+                }
+            }
+        };
+
+        // Category Doughnut Chart
+        const categoryChart = new Chart(document.getElementById('categoryChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Data Analysis', 'Finance', 'Web Dev', 'Big Data'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: [
+                        'rgba(0, 242, 255, 0.7)',
+                        'rgba(188, 19, 254, 0.7)',
+                        'rgba(0, 255, 157, 0.7)',
+                        'rgba(255, 107, 107, 0.7)'
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    borderWidth: 2,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                cutout: '70%',
+                plugins: {
+                    ...chartOptions.plugins,
+                    legend: { ...chartOptions.plugins.legend, position: 'bottom' }
+                }
+            }
+        });
+
+        // Skills Horizontal Bar Chart
+        const skillsChart = new Chart(document.getElementById('skillsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Python', 'SQL', 'Power BI', 'Excel', 'Tableau'],
+                datasets: [{
+                    label: 'Proficiency %',
+                    data: [90, 85, 95, 80, 75],
+                    backgroundColor: 'rgba(0, 242, 255, 0.6)',
+                    borderColor: '#00f2ff',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...chartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: { 
+                        beginAtZero: true, 
+                        max: 100,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#a0a0a0' }
+                    },
+                    y: { grid: { display: false }, ticks: { color: '#e0e0e0' } }
+                }
+            }
+        });
+
+        // Momentum Line Chart
+        const momentumChart = new Chart(document.getElementById('momentumChart'), {
+            type: 'line',
+            data: {
+                labels: ['2023', 'Q1 24', 'Q2 24', 'Q3 24', 'Q4 24', '2025'],
+                datasets: [{
+                    label: 'Skills/Certs',
+                    data: [2, 5, 8, 12, 18, 25],
+                    borderColor: '#bc13fe',
+                    backgroundColor: 'rgba(188, 19, 254, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#bc13fe',
+                    pointBorderColor: '#fff',
+                    pointHoverRadius: 6
+                }]
+            },
+            options: chartOptions
+        });
+
+        // Interactive Functions
+        function updateAnalytics(type) {
+            const buttons = document.querySelectorAll('.viz-controls .btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (event) event.target.classList.add('active');
+
+            if (type === 'data') {
+                skillsChart.data.datasets[0].data = [95, 90, 95, 85, 80];
+                categoryChart.data.datasets[0].data = [60, 10, 5, 25];
+            } else if (type === 'dev') {
+                skillsChart.data.datasets[0].data = [80, 75, 60, 70, 50];
+                categoryChart.data.datasets[0].data = [20, 10, 60, 10];
+            } else {
+                skillsChart.data.datasets[0].data = [90, 85, 95, 80, 75];
+                categoryChart.data.datasets[0].data = [40, 25, 20, 15];
+            }
+            
+            skillsChart.update();
+            categoryChart.update();
+        }
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function simulateActivity() {
+            const btn = event.target;
+            btn.disabled = true;
+            btn.textContent = "Simulating...";
+            
+            let count = 0;
+            const interval = setInterval(() => {
+                momentumChart.data.datasets[0].data = momentumChart.data.datasets[0].data.map(v => v + Math.floor(Math.random() * 3));
+                momentumChart.update();
+                count++;
+                if (count > 5) {
+                    clearInterval(interval);
+                    btn.disabled = false;
+                    btn.textContent = "Simulate Activity";
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
